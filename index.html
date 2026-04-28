@@ -1,0 +1,714 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Хабарова Валерия — Графический дизайнер</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #f6f7fb;
+      --surface: #ffffff;
+      --text: #121212;
+      --muted: #6b7280;
+      --line: #e8eaf2;
+      --accent: #6c5ce7;
+      --accent-soft: rgba(108, 92, 231, 0.1);
+      --dark: #111111;
+      --sidebar: #15161a;
+      --white: #ffffff;
+      --shadow: 0 20px 60px rgba(17, 17, 17, 0.08);
+      --radius-xl: 28px;
+      --radius-lg: 18px;
+      --radius-md: 14px;
+    }
+
+    * { box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      font-family: 'Inter', sans-serif;
+      background:
+        radial-gradient(circle at top left, rgba(108, 92, 231, 0.08), transparent 28%),
+        linear-gradient(180deg, #fbfbfe 0%, var(--bg) 100%);
+      color: var(--text);
+      line-height: 1.55;
+      padding: 32px;
+    }
+
+    .resume-shell {
+      max-width: 1200px;
+      margin: 0 auto;
+      background: var(--surface);
+      border: 1px solid rgba(17, 17, 17, 0.04);
+      border-radius: var(--radius-xl);
+      overflow: hidden;
+      box-shadow: var(--shadow);
+    }
+
+    .resume-grid {
+      display: grid;
+      grid-template-columns: 340px 1fr;
+      min-height: 100vh;
+    }
+
+    .sidebar {
+      background: var(--sidebar);
+      color: var(--white);
+      padding: 36px 32px;
+      display: flex;
+      flex-direction: column;
+      gap: 28px;
+      position: relative;
+    }
+
+    .sidebar::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at top left, rgba(108, 92, 231, 0.25), transparent 32%);
+      pointer-events: none;
+    }
+
+    .sidebar > * { position: relative; z-index: 1; }
+
+    .avatar {
+      width: 124px;
+      height: 124px;
+      border-radius: 28px;
+      display: grid;
+      place-items: center;
+      background: linear-gradient(135deg, rgba(108, 92, 231, 0.22), rgba(255,255,255,0.06));
+      border: 1px solid rgba(255,255,255,0.12);
+      font-family: 'Manrope', sans-serif;
+      font-weight: 800;
+      font-size: 28px;
+      letter-spacing: 0.08em;
+      color: #fff;
+      box-shadow: inset 0 1px 0 rgba(255,255,255,0.08);
+    }
+
+    .sidebar h1 {
+      margin: 0;
+      font-family: 'Manrope', sans-serif;
+      font-size: 28px;
+      line-height: 1.1;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+
+    .role-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      width: fit-content;
+      padding: 8px 14px;
+      border-radius: 999px;
+      background: rgba(108, 92, 231, 0.16);
+      color: #d8d1ff;
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    .sidebar-section {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .sidebar-title,
+    .section-title {
+      margin: 0;
+      font-family: 'Manrope', sans-serif;
+      font-size: 13px;
+      font-weight: 800;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+
+    .sidebar-title { color: rgba(255,255,255,0.58); }
+
+    .contact-list,
+    .plain-list,
+    .achievement-list,
+    .bullet-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    .contact-list li {
+      display: flex;
+      gap: 12px;
+      align-items: flex-start;
+      color: rgba(255,255,255,0.88);
+      font-size: 14px;
+      margin-bottom: 12px;
+    }
+
+    .contact-dot,
+    .skill-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--accent);
+      flex: 0 0 10px;
+      margin-top: 6px;
+      box-shadow: 0 0 0 4px rgba(108, 92, 231, 0.16);
+    }
+
+    .skill-item {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .skill-label {
+      display: flex;
+      justify-content: space-between;
+      gap: 16px;
+      color: rgba(255,255,255,0.9);
+      font-size: 14px;
+    }
+
+    .skill-bar {
+      width: 100%;
+      height: 8px;
+      border-radius: 999px;
+      background: rgba(255,255,255,0.1);
+      overflow: hidden;
+    }
+
+    .skill-fill {
+      height: 100%;
+      border-radius: inherit;
+      background: linear-gradient(90deg, #6c5ce7, #8f80ff);
+    }
+
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .tag {
+      padding: 8px 12px;
+      border-radius: 999px;
+      background: rgba(255,255,255,0.06);
+      color: rgba(255,255,255,0.88);
+      font-size: 13px;
+      border: 1px solid rgba(255,255,255,0.08);
+    }
+
+    .main {
+      padding: 42px;
+      display: flex;
+      flex-direction: column;
+      gap: 28px;
+      background: linear-gradient(180deg, rgba(255,255,255,0.96), rgba(248,249,253,0.92));
+    }
+
+    .hero {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 20px;
+      align-items: stretch;
+    }
+
+    .hero-card,
+    .metrics-card,
+    .content-card,
+    .case-card,
+    .timeline-card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 22px;
+      box-shadow: 0 12px 30px rgba(17,17,17,0.05);
+    }
+
+    .hero-card {
+      padding: 30px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+      min-height: 280px;
+      justify-content: center;
+    }
+
+    .eyebrow {
+      color: var(--accent);
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+
+    .hero-title {
+      margin: 0;
+      font-family: 'Manrope', sans-serif;
+      font-size: 42px;
+      line-height: 1.02;
+      letter-spacing: -0.04em;
+    }
+
+    .hero-text {
+      margin: 0;
+      color: var(--muted);
+      font-size: 16px;
+      max-width: 620px;
+    }
+
+    .metrics-card {
+      padding: 24px;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+    }
+
+    .metric {
+      padding: 16px 18px;
+      border-radius: 18px;
+      background: linear-gradient(180deg, rgba(108, 92, 231, 0.08), rgba(108, 92, 231, 0.03));
+      border: 1px solid rgba(108, 92, 231, 0.12);
+    }
+
+    .metric strong {
+      display: block;
+      font-family: 'Manrope', sans-serif;
+      font-size: 26px;
+      line-height: 1;
+      color: var(--dark);
+      margin-bottom: 6px;
+    }
+
+    .metric span {
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .section {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .section-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: end;
+      gap: 12px;
+    }
+
+    .section-title { color: var(--text); }
+
+    .section-note {
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .content-card {
+      padding: 24px 26px;
+    }
+
+    .content-card p {
+      margin: 0;
+      color: #3f4652;
+      font-size: 15px;
+    }
+
+    .timeline {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .timeline-card {
+      padding: 24px;
+      display: grid;
+      grid-template-columns: 140px 1fr;
+      gap: 20px;
+      align-items: start;
+    }
+
+    .period {
+      display: inline-flex;
+      width: fit-content;
+      padding: 8px 12px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .timeline-main {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .job-title {
+      margin: 0;
+      font-size: 20px;
+      font-family: 'Manrope', sans-serif;
+      line-height: 1.15;
+    }
+
+    .job-subtitle {
+      color: var(--muted);
+      font-size: 14px;
+      font-weight: 600;
+    }
+
+    .bullet-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .bullet-list li {
+      position: relative;
+      padding-left: 18px;
+      color: #3f4652;
+      font-size: 15px;
+    }
+
+    .bullet-list li::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 9px;
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--accent);
+    }
+
+    .result-box {
+      padding: 14px 16px;
+      border-radius: 16px;
+      background: #f7f5ff;
+      color: #3f2fb8;
+      font-size: 14px;
+      border: 1px solid rgba(108, 92, 231, 0.12);
+    }
+
+    .cases-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .case-card {
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .case-title {
+      margin: 0;
+      font-family: 'Manrope', sans-serif;
+      font-size: 20px;
+      line-height: 1.15;
+    }
+
+    .case-block {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .case-label {
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--accent);
+      font-weight: 800;
+    }
+
+    .case-text {
+      font-size: 14px;
+      color: #3f4652;
+    }
+
+    .education-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .achievement-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .achievement-list li {
+      padding: 14px 16px;
+      border-radius: 16px;
+      background: #fafbff;
+      border: 1px solid var(--line);
+      color: #3f4652;
+    }
+
+    @media (max-width: 1024px) {
+      .resume-grid,
+      .hero,
+      .cases-grid,
+      .education-grid,
+      .timeline-card {
+        grid-template-columns: 1fr;
+      }
+
+      .sidebar,
+      .main { padding: 28px; }
+      .hero-title { font-size: 34px; }
+    }
+
+    @media (max-width: 640px) {
+      body { padding: 16px; }
+      .resume-shell { border-radius: 20px; }
+      .sidebar,
+      .main { padding: 22px; }
+      .hero-title { font-size: 28px; }
+      .hero-card,
+      .metrics-card,
+      .content-card,
+      .case-card,
+      .timeline-card { border-radius: 18px; }
+    }
+
+    @media print {
+      body {
+        background: white;
+        padding: 0;
+      }
+      .resume-shell {
+        box-shadow: none;
+        border: none;
+        max-width: none;
+        border-radius: 0;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="resume-shell">
+    <div class="resume-grid">
+      <aside class="sidebar">
+        <div class="avatar"><img src="data:image/png;base64, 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" alt="avatar" width="128" height="128" style="border-radius:20%"></div>
+
+        <div>
+          <h1>Хабарова<br>Валерия</h1>
+        </div>
+
+        <div class="role-badge">Графический дизайнер</div>
+
+        <section class="sidebar-section">
+          <h2 class="sidebar-title">Контакты</h2>
+          <ul class="contact-list">
+            <li><span class="contact-dot"></span><span>+7 (999) 007-85-89</span></li>
+            <li><span class="contact-dot"></span><span>habarovawork@gmail.com</span></li>
+            <li><span class="contact-dot"></span><span>Санкт-Петербург, Россия</span></li>
+          </ul>
+        </section>
+
+        <section class="sidebar-section">
+          <h2 class="sidebar-title">Инструменты</h2>
+          <div class="tags">
+            <span class="tag">Adobe Photoshop</span>
+            <span class="tag">Adobe Illustrator</span>
+            <span class="tag">Figma</span>
+            <span class="tag">InDesign</span>
+            <span class="tag">Procreate</span>
+          </div>
+        </section>
+
+        <section class="sidebar-section">
+          <h2 class="sidebar-title">Ключевые навыки</h2>
+          <div class="skill-item">
+            <div class="skill-label"><span>Брендинг и айдентика</span><span>сильная сторона</span></div>
+            <div class="skill-bar"><div class="skill-fill" style="width: 92%"></div></div>
+          </div>
+          <div class="skill-item">
+            <div class="skill-label"><span>Полиграфия и многостраничная верстка</span><span>уверенно</span></div>
+            <div class="skill-bar"><div class="skill-fill" style="width: 88%"></div></div>
+          </div>
+          <div class="skill-item">
+            <div class="skill-label"><span>Упаковка и рекламные материалы</span><span>уверенно</span></div>
+            <div class="skill-bar"><div class="skill-fill" style="width: 86%"></div></div>
+          </div>
+          <div class="skill-item">
+            <div class="skill-label"><span>Навигация и визуальные системы</span><span>уверенно</span></div>
+            <div class="skill-bar"><div class="skill-fill" style="width: 78%"></div></div>
+          </div>
+        </section>
+
+        <section class="sidebar-section">
+          <h2 class="sidebar-title">Языки</h2>
+          <div class="tags">
+            <span class="tag">Русский — родной</span>
+            <span class="tag">Английский — intermediate</span>
+            <span class="tag">Итальянский — базовый</span>
+          </div>
+        </section>
+      </aside>
+
+      <main class="main">
+        <section class="hero">
+          <div class="hero-card">
+            <div class="eyebrow">Портфолио резюме</div>
+            <h2 class="hero-title">Создаю визуальные решения, которые делают бренд узнаваемым и помогают коммуникации работать точнее</h2>
+            <p class="hero-text">Графический дизайнер с опытом в брендинге, полиграфии, упаковке и разработке визуальных материалов для реальных проектов. Сочетаю аккуратную эстетику, системность и внимание к задаче бизнеса.</p>
+          </div>
+
+          <div class="metrics-card">
+            <div class="metric">
+              <strong>2020–2025</strong>
+              <span>проектная практика и работа над образовательными и коммерческими задачами</span>
+            </div>
+            <div class="metric">
+              <strong>Branding / Print / Packaging</strong>
+              <span>сферы, в которых уже есть реальные кейсы и сильная база</span>
+            </div>
+                      </div>
+        </section>
+
+        <section class="section">
+          <div class="section-header">
+            <h2 class="section-title">О себе</h2>
+            <span class="section-note"></span>
+          </div>
+          <div class="content-card">
+            <p>Специализируюсь на разработке фирменного стиля, упаковки, плакатов и печатной продукции. Есть опыт создания навигации, визуальных концепций и верстки многостраничных изданий. Интересно работать на стыке идеи, композиции и практической пользы — когда дизайн не просто выглядит красиво, а помогает бренду быть понятным, заметным и цельным.</p>
+          </div>
+        </section>
+
+        <section class="section">
+          <div class="section-header">
+            <h2 class="section-title">Опыт</h2>
+            <span class="section-note"></span>
+          </div>
+
+          <div class="timeline">
+            <article class="timeline-card">
+              <div><span class="period">2025</span></div>
+              <div class="timeline-main">
+                <h3 class="job-title">Графический дизайнер</h3>
+                <div class="job-subtitle">Студия «Дитон»</div>
+                <ul class="bullet-list">
+                  <li>Разрабатывала наружную рекламу: вывески, плакаты и визуальные материалы для офлайн-среды.</li>
+                  <li>Работала с задачами, где важно быстро и ясно донести сообщение через композицию, иерархию и визуальный акцент.</li>
+                </ul>
+                <div class="result-box">Результат: материалы адаптированы под реальные носители и помогают бренду выглядеть целостно в городской среде.</div>
+              </div>
+            </article>
+
+            <article class="timeline-card">
+              <div><span class="period">2020–2025</span></div>
+              <div class="timeline-main">
+                <h3 class="job-title">Графический дизайнер</h3>
+                <div class="job-subtitle">Образовательные и проектные работы</div>
+                <ul class="bullet-list">
+                  <li>Разработала навигацию для магазина музыкальных инструментов.</li>
+                  <li>Создала фирменный стиль для гастро-паба «Full House».</li>
+                  <li>Подготовила дизайн джазового терминологического словаря и работала с версткой многостраничного издания.</li>
+                </ul>
+                <div class="result-box">Результат: сформирован сильный набор кейсов в брендинге, навигации, полиграфии и визуальной подаче контента.</div>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <section class="section">
+          <div class="section-header">
+            <h2 class="section-title">Ключевые проекты</h2>
+            <span class="section-note"></span>
+          </div>
+
+          <div class="cases-grid">
+            <article class="case-card">
+              <h3 class="case-title">Айдентика гастро-паба «Full House»</h3>
+              <div class="case-block">
+                <span class="case-label">Задача</span>
+                <div class="case-text">Создать визуальный стиль заведения, который будет узнаваемым и цельным в разных точках контакта.</div>
+              </div>
+              <div class="case-block">
+                <span class="case-label">Решение</span>
+                <div class="case-text">Разработала фирменную стилистику, подобрала визуальное направление, цветовую палитру и графические приемы для коммуникации бренда.</div>
+              </div>
+              <div class="case-block">
+                <span class="case-label">Результат</span>
+                <div class="case-text">Получился цельный образ бренда, который можно использовать в оформлении, печатных носителях и digital-материалах.</div>
+              </div>
+		<div class="case-block">
+                <span class="case-label">Ссылка</span>
+                <div class="case-text"><a href="https://www.behance.net/gallery/234509051/FULLHOUSE-firmennyj-stil-gastropaba-bara" target="_blank">Behance (внешняя ссылка)</a></div>
+              </div>
+	
+            </article>
+
+            <article class="case-card">
+              <h3 class="case-title">Навигация для магазина музыкальных инструментов</h3>
+              <div class="case-block">
+                <span class="case-label">Задача</span>
+                <div class="case-text">Сделать пространство магазина более понятным и удобным для ориентации покупателей.</div>
+              </div>
+              <div class="case-block">
+                <span class="case-label">Решение</span>
+                <div class="case-text">Продумала визуальную систему навигации: структуру, иерархию, читаемость и подачу информации в среде.</div>
+              </div>
+              <div class="case-block">
+                <span class="case-label">Результат</span>
+                <div class="case-text">Проект показывает умение работать не только с эстетикой, но и с функциональной стороной дизайна.</div>
+              </div>
+		<div class="case-block">
+                <span class="case-label">Ссылка</span>
+		<div class="case-text"><a href="https://www.behance.net/gallery/234506807/Musicus-dizajn-mobilnogo-prilozhenija" target="_blank">Behance (внешняя ссылка)</a></div>
+
+                
+              </div>
+
+            </article>
+          </div>
+        </section>
+
+        <section class="section">
+          <div class="section-header">
+            <h2 class="section-title">Образование</h2>
+            <span class="section-note"></span>
+          </div>
+          <div class="education-grid">
+            <article class="case-card">
+              <h3 class="case-title">Бакалавр графического дизайна</h3>
+              <div class="job-subtitle">Невский институт дизайна</div>
+              <div class="case-text">2020–2025</div>
+            </article>
+            <article class="case-card">
+              <h3 class="case-title">Основы живописи</h3>
+              <div class="job-subtitle">Студия Бражников</div>
+              <div class="case-text">2019</div>
+            </article>
+          </div>
+        </section>
+
+        <section class="section">
+          <div class="section-header">
+            <h2 class="section-title">Достижения</h2>
+            <span class="section-note"></span>
+          </div>
+          <ul class="achievement-list">
+            <li>Окончила институт и защитила выпускную работу с отличием.</li>
+            <li>Собрала портфель проектов в брендинге, полиграфии, навигации и визуальной коммуникации.</li>
+          </ul>
+        </section>
+      </main>
+    </div>
+  </div>
+</body>
+</html>
